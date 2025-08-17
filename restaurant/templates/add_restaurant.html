@@ -1,0 +1,150 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Restaurant</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ====== Body and Background Styles ====== */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                        url("{% static 'images/banner.jpg' %}") center/cover no-repeat fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            color: #fff;
+        }
+
+        /* ====== Form Container Styles ====== */
+        .form-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        /* ====== Heading Styles ====== */
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #00ffcc;
+        }
+
+        /* ====== Input Field Styles ====== */
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .input-group i {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            color: #ccc;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 14px;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+        input::placeholder, textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        input:focus, textarea:focus {
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 10px #00ffcc;
+        }
+        textarea {
+            resize: vertical;
+        }
+
+        /* ====== Checkbox Styles ====== */
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
+        /* ====== Button Styles ====== */
+        button {
+            background: linear-gradient(45deg, #00ffcc, #0066ff);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            width: 100%;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,255,204,0.5);
+        }
+
+        /* ====== Link Styles ====== */
+        a {
+            display: block;
+            margin-top: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: #00ffcc;
+            transition: color 0.3s;
+        }
+        a:hover {
+            color: #fff;
+        }
+
+        /* ====== Responsive Styles ====== */
+        @media (max-width: 600px) {
+            .form-container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2><i class="fa-solid fa-utensils"></i> Add New Restaurant</h2>
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="input-group">
+                <i class="fa-solid fa-store"></i>
+                <input type="text" name="name" placeholder="Restaurant Name" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-map-marker-alt"></i>
+                <textarea name="address" rows="3" placeholder="Restaurant Address" required></textarea>
+            </div>
+
+            <label class="checkbox-label">
+                <input type="checkbox" name="is_approved">
+                Approve this restaurant
+            </label>
+
+            <button type="submit"><i class="fa-solid fa-plus"></i> Add Restaurant</button>
+        </form>
+        <a href="{% url 'home' %}"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+    </div>
+</body>
+</html>

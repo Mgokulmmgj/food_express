@@ -1,0 +1,180 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Approved Restaurants</title>
+    <style>
+        /* ====== GLOBAL STYLES ====== */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+                             url("{% static 'images/banner.jpg' %}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+        }
+
+        /* ====== HEADER ====== */
+        h1 {
+            color: #81e041;
+            text-align: center;
+            font-size: 2.5rem;
+            animation: fadeInDown 1s ease;
+            padding: 20px 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            margin: 0 0 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        /* ====== CONTAINER ====== */
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 0 20px 50px;
+        }
+
+        /* ====== LIST ====== */
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 15px;
+            margin-bottom: 15px;
+            padding: 18px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInCard 0.5s ease forwards;
+            opacity: 0;
+            position: relative;
+        }
+
+        li:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        /* ====== RESTAURANT NAME ====== */
+        a {
+            color: #81e041;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.3rem;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #aaff6b;
+        }
+
+        small {
+            color: #ddd;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* ====== BUTTONS ====== */
+        .button {
+            display: inline-block;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .button:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+
+        .register-button {
+            background: linear-gradient(135deg, #2980b9, #3498db);
+            margin-left: 10px;
+        }
+
+        .logout-button {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+        }
+        
+        /* Add a style for the no restaurants message */
+        .no-restaurants {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-top: 50px;
+            color: #ccc;
+        }
+
+        /* ====== ANIMATIONS ====== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInCard {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            a {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>🍽️ Approved Restaurants</h1>
+    <div class="container">
+        <ul>
+            {% for restaurant in restaurants %}
+                <li>
+                    <h2><a href="{% url 'restaurant_menu' restaurant.id %}">{{ restaurant.name }}</a></h2>
+                    <p>{{ restaurant.description }}</p>
+                    <small>📍 **Location:** {{ restaurant.address }}</small>
+                </li>
+            {% empty %}
+                <p class="no-restaurants">No approved restaurants found.</p>
+            {% endfor %}
+        </ul>
+        <a class="button" href="{% url 'add_restaurant' %}">➕ Add New Restaurant</a>
+
+        {% if user.is_authenticated %}
+            <form method="POST" action="{% url 'logout' %}" style="float: right;">
+                {% csrf_token %}
+                <span style="float: right; margin-top: 25px; color: white;">👋 Welcome, {{ user.username }}</span>
+                <button type="submit" class="button register-button logout-button">🚪 Logout</button>
+            </form>
+        {% else %}
+            <a class="button" href="{% url 'login' %}" style="float: right; background-color: #2980b9;">🔐 Login</a>
+            <a href="{% url 'register' %}" class="button register-button">📝 Register</a>
+        {% endif %}
+    </div>
+</body>
+</html>

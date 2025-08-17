@@ -1,0 +1,164 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Place Order</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            height: 100vh;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                              url("{% static 'images/restaurant-bg.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            color: #fff;
+        }
+
+        .form-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 15px;
+            width: 400px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .form-box h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .order-summary {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .order-summary p {
+            margin: 4px 0;
+        }
+
+        .input-group {
+            position: relative;
+            margin-top: 15px;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            transition: 0.3s ease;
+        }
+
+        .input-group textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            background: rgba(255, 255, 255, 1);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #555;
+            font-size: 18px;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background-color: #ff7f50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #ff6347;
+            transform: scale(1.05);
+        }
+
+        .footer {
+            font-size: 12px;
+            text-align: center;
+            margin-top: 15px;
+            opacity: 0.6;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="form-box">
+        <h2>🍽 Place Your Order</h2>
+        <p class="tagline">Delicious food, delivered fast!</p>
+
+        <!-- Order Summary Section -->
+        <div class="order-summary">
+            <p><strong>Order Summary:</strong></p>
+            <p>• Margherita Pizza × 1</p>
+            <p>• Garlic Bread × 2</p>
+            <p>• Coke 500ml × 1</p>
+            <p><strong>Estimated Delivery:</strong> 30–40 mins</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="input-group">
+                <input type="text" name="customer_name" placeholder="Your Name" required>
+                <i class="fas fa-user input-icon"></i>
+            </div>
+
+            <div class="input-group">
+                <textarea name="customer_address" placeholder="Delivery Address" required></textarea>
+                <i class="fas fa-map-marker-alt input-icon"></i>
+            </div>
+
+            <button type="submit"><i class="fas fa-shopping-cart"></i> Place Order</button>
+        </form>
+
+        <!-- Footer -->
+        <div class="footer">
+            Need help? <a href="#" style="color: #fff; text-decoration: underline;">Contact Support</a><br>
+            © 2025 FoodExpress
+        </div>
+    </div>
+</body>
+</html>

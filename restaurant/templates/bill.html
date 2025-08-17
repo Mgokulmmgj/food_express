@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Bill</title>
+    <style>
+        /* Animated Gradient Background */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        /* Bill Card */
+        .bill-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            padding: 35px 45px;
+            max-width: 500px;
+            width: 90%;
+            text-align: left;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .bill-card:hover {
+            transform: translateY(-10px);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+        }
+
+        .bill-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ccc;
+            transition: background 0.2s ease;
+        }
+
+        .bill-item:last-child {
+            border-bottom: none;
+        }
+
+        .bill-item:hover {
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 8px;
+        }
+
+        .total {
+            font-weight: bold;
+            font-size: 20px;
+            margin-top: 15px;
+            color: #e74c3c;
+            text-align: right;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-style: italic;
+            text-align: center;
+            color: #7f8c8d;
+        }
+
+        .btn {
+            display: block;
+            margin: 20px auto 0;
+            background-color: #3498db;
+            color: #fff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            transform: scale(1.05);
+        }
+    </style>
+    <script>
+        function printBill() {
+            window.print();
+        }
+    </script>
+</head>
+<body>
+    <div class="bill-card">
+        <h1>Order Bill</h1>
+
+        <div class="bill-item">
+            <span>Restaurant:</span>
+            <span>{{ order.menu_item.restaurant.name }}</span>
+        </div>
+        <div class="bill-item">
+            <span>Customer Name:</span>
+            <span>{{ order.customer_name }}</span>
+        </div>
+        <div class="bill-item">
+            <span>Delivery Address:</span>
+            <span>{{ order.delivery_address }}</span>
+        </div>
+        <div class="bill-item">
+            <span>Item:</span>
+            <span>{{ order.menu_item.name }}</span>
+        </div>
+        <div class="bill-item">
+            <span>Price:</span>
+            <span>₹{{ order.menu_item.price }}</span>
+        </div>
+        <div class="bill-item">
+            <span>Quantity:</span>
+            <span>{{ order.quantity }}</span>
+        </div>
+
+        <div class="total">Total: ₹{{ order.total_price }}</div>
+
+        <button class="btn" onclick="printBill()">Print / Download Bill</button>
+
+        <div class="footer">
+            Thank you for ordering with FoodExpress!
+        </div>
+    </div>
+</body>
+</html>
